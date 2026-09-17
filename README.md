@@ -1,6 +1,6 @@
 # Veloce Detector Non-linearity Analysis
 
-This repository contains the simulation and analysis software used to investigate detector non-linearity in Veloce flat-field observations. It supports two complementary approaches:
+This repository contains the simulation and analysis software used to investigate detector non-linearity in _Veloce_ flat-field observations. It supports two complementary approaches:
 
 1. the conventional photon-transfer-curve (PTC) method; and
 2. an exposure-ratio method based on the mean response of matched flat-field exposures.
@@ -9,7 +9,7 @@ The repository also contains representative simulated CCD datasets and the resul
 
 ## Repository contents
 
-* [`CCD Simulation.ipynb`](./CCD%20Simulation.ipynb): generates synthetic Veloce-like échelle flat-field observations.
+* [`CCD Simulation.ipynb`](./CCD%20Simulation.ipynb): generates synthetic _Veloce_-like échelle flat-field observations.
 * [`vnonlin.py`](./vnonlin.py): performs the PTC and exposure-ratio analyses.
 * [`Mask/region_mask_mask.fits`](./Mask/region_mask_mask.fits): detector mask defining the illuminated échelle-order regions used by the analysis.
 * [`Simulated Data/`](./Simulated%20Data/): representative simulated flat-field datasets and their analysis products.
@@ -99,7 +99,7 @@ The [`vnonlin.py`](./vnonlin.py) script applies both the PTC and exposure-ratio 
 The general command is:
 
 ```bash
-python vnonlin.py PATH_TO_0_1 PATH_TO_1_0
+python vnonlin.py PATH_TO_FOLDER_WITH_0_1_AND_1_0
 ```
 
 For example:
@@ -148,11 +148,14 @@ python vnonlin.py --help
 
 The detector response is summarised using the endpoint metric
 
-$$
-\mathrm{NL}_{\max}(\%) =
-\frac{F(x_0)-F(x_{\max})}{F(x_0)}
-\times 100,
-$$
+```math
+\mathrm{NL}_{\mathrm{max}}(\%) =
+\left(
+\frac{F(x_0) - F(x_{\mathrm{max}})}
+{F(x_0)}
+\right)
+\times 100
+```
 
 where \(F(x)\) represents the fitted gain for the PTC method or the fitted normalised ratio for the exposure-ratio method.
 
@@ -176,8 +179,8 @@ Depending on the selected options, `vnonlin.py` produces:
 * fitted ratio curves;
 * fit residuals;
 * normalisation diagnostics;
-* estimated \(\mathrm{NL}_{\max}^{\rm PTC}\);
-* estimated \(\mathrm{NL}_{\max}^{\rm exp}\); and
+* estimated $$\(\mathrm{NL}_{\max}^{\rm PTC}\)$$;
+* estimated $$\(\mathrm{NL}_{\max}^{\rm exp}\)$$; and
 * CSV files containing fitted curves or numerical results.
 
 Outputs are written to an `Output_Figs` directory associated with the analysed dataset.
@@ -231,9 +234,4 @@ Without Git LFS, the downloaded FITS files may appear only as small pointer file
 
 ## Citation
 
-If this repository contributes to published work, please cite the corresponding Veloce detector non-linearity paper and the archived software release. Formal citation information and a permanent DOI will be added after the repository is archived through Zenodo.
-
-## Licence
-
-A software licence should be added before public reuse or publication. Users may not assume permission to redistribute or modify the code unless permitted by the selected licence.
-
+If this repository contributes to published work, please cite the corresponding _Veloce_ detector non-linearity paper and the archived software release.
